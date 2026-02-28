@@ -18,24 +18,24 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/yourname/lucky_redirect.git
-cd lucky_redirect
+git clone https://github.com/codercaizh/stun_redirect.git
+cd stun_redirect
 
 # 编译
-go build -o lucky_redirect .
+go build -o stun_redirect .
 
 # 运行（可选设置 API Key）
-LUCKY_API_KEY=your_secret_key ./lucky_redirect
+LUCKY_API_KEY=your_secret_key ./stun_redirect
 ```
 
 ### Docker 运行
 
 ```bash
 # 构建镜像
-docker build -t lucky_redirect .
+docker build -t stun_redirect .
 
 # 运行容器
-docker run -d -p 8080:8080 -e LUCKY_API_KEY=your_secret_key lucky_redirect
+docker run -d -p 8080:8080 -e LUCKY_API_KEY=your_secret_key stun_redirect
 ```
 
 服务默认监听 `:8080` 端口。
@@ -48,7 +48,7 @@ docker run -d -p 8080:8080 -e LUCKY_API_KEY=your_secret_key lucky_redirect
 
 ## API 文档
 
-> 当设置了 `LUCKY_API_KEY` 时，所有接口的请求 URL 中需带上 `?api_key=<your_key>` 参数。
+> 当设置了 `LUCKY_API_KEY` 时，部分接口的请求 URL 中需带上 `?api_key=<your_key>` 参数。
 
 ### 1. 注册转发规则
 
@@ -79,7 +79,7 @@ success
 
 ### 2. 请求重定向
 
-**GET** `/{prefix}/path/to/resource?api_key=<key>`
+**GET** `/{prefix}/path/to/resource`
 
 根据 URL 中的前缀匹配转发规则，返回 302 跳转。
 
@@ -95,7 +95,7 @@ success
 假设已注册规则：`myapp → https://example.com/api`
 
 ```bash
-curl -v "http://localhost:8080/myapp/v1/users?api_key=your_secret_key"
+curl -v "http://localhost:8080/myapp/v1/users"
 # => 302 跳转到 https://example.com/api/v1/users
 ```
 
